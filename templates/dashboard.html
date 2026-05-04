@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B100 Intelligence - Nifty 100 Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f7f6; margin: 0; padding: 20px; }
+        .container { max-width: 1200px; margin: auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .chart-container { height: 300px; position: relative; }
+        h1 { color: #2c3e50; }
+        .label { padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.8em; }
+        .EXCELLENT { background: #2ecc71; color: white; }
+        .GOOD { background: #3498db; color: white; }
+        .AVERAGE { background: #f1c40f; color: white; }
+        .WEAK { background: #e67e22; color: white; }
+        .POOR { background: #e74c3c; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Nifty 100 Financial Analytics</h1>
+            <select id="companySelect" onchange="updateDashboard(this.value)">
+                {% for company in companies %}
+                <option value="{{ company.symbol }}">{{ company.company_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="card-grid">
+            <div class="card">
+                <h3>Sales & Profit Growth</h3>
+                <div class="chart-container">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Cash Flow Trend</h3>
+                <div class="chart-container">
+                    <canvas id="cashFlowChart"></canvas>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Financial Health Score</h3>
+                <div id="healthScore" style="font-size: 3em; text-align: center; margin-top: 50px;">--</div>
+                <div id="healthLabel" style="text-align: center; margin-top: 10px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let growthChart, cashFlowChart;
+
+        async function updateDashboard(symbol) {
+            const response = await fetch(`/api/v1/companies/${symbol}/analytics/`);
+            const data = await response.json();
+
+            // Update Growth Chart
+            if (growthChart) growthChart.destroy();
+            growthChart = new Chart(document.getElementById('growthChart'), {
+                type: 'line',
+                data: {
+                    labels: data.years,
+                    datasets: [
+                        { label: 'Sales', data: data.sales, borderColor: '#3498db', fill: false },
+                        { label: 'Net Profit', data: data.net_profit, borderColor: '#2ecc71', fill: false }
+                    ]
+                }
+            });
+
+            // Update Health Score
+            document.getElementById('healthScore').innerText = data.health_score;
+            const labelEl = document.getElementById('healthLabel');
+            labelEl.innerText = data.health_label;
+            labelEl.className = 'label ' + data.health_label;
+        }
+
+        // Initial load
+        window.onload = () => updateDashboard(document.getElementById('companySelect').value);
+    </script>
+</body>
+</html>

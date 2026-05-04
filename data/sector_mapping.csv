@@ -1,0 +1,63 @@
+symbol,sector,sub_sector
+TCS,IT,Software Services
+INFY,IT,Software Services
+WIPRO,IT,Software Services
+HDFCBANK,Banking,Private Bank
+AXISBANK,Banking,Private Bank
+BANKBARODA,Banking,Public Bank
+ADANIGREEN,Energy,Renewables
+ADANIPOWER,Energy,Power Generation
+ADANIENSOL,Energy,Power Transmission
+ATGL,Energy,Gas Distribution
+AMBUJACEM,Cement,Building Materials
+APOLLOHOSP,Healthcare,Hospitals
+ASIANPAINT,Paints,Consumer Goods
+SBILIFE,Insurance,Life Insurance
+BAJAJ-AUTO,Auto,Two-Wheelers
+BAJFINANCE,Finance,NBFC
+BAJAJFINSV,Finance,Financial Services
+RELIANCE,Energy,Oil & Gas
+ICICIBANK,Banking,Private Bank
+SBIN,Banking,Public Bank
+BHARTIARTL,Telecom,Telecommunication Services
+LICI,Insurance,Life Insurance
+ITC,FMCG,Tobacco & Diversified
+HINDUNILVR,FMCG,Personal Care
+LT,Infrastructure,Construction
+HCLTECH,IT,Software Services
+SUNPHARMA,Pharma,Pharmaceuticals
+MARUTI,Auto,Passenger Cars
+KOTAKBANK,Banking,Private Bank
+TITAN,Consumer Goods,Jewelry
+ULTRACEMCO,Cement,Building Materials
+ONGC,Energy,Oil & Gas
+ADANIENT,Holding Company,Diversified
+NTPC,Energy,Power Generation
+M&M,Auto,Passenger Cars
+TATASTEEL,Metals,Steel
+COALINDIA,Energy,Mining
+ADANIPORTS,Infrastructure,Ports
+ASIANPAINT,Consumer Goods,Paints
+HCLTECH,IT,Software Services
+AXISBANK,Banking,Private Bank
+KOTAKBANK,Banking,Private Bank
+ICICIBANK,Banking,Private Bank
+HDFCBANK,Banking,Private Bank
+SBIN,Banking,Public Bank
+BAJFINANCE,Finance,NBFC
+BAJAJFINSV,Finance,Financial Services
+LT,Infrastructure,Construction
+RELIANCE,Energy,Oil & Gas
+TCS,IT,Software Services
+INFY,IT,Software Services
+SUNPHARMA,Pharma,Pharmaceuticals
+ITC,FMCG,Tobacco & Diversified
+HINDUNILVR,FMCG,Personal Care
+TITAN,Consumer Goods,Jewelry
+ULTRACEMCO,Cement,Building Materials
+ADANIENT,Holding Company,Diversified
+NTPC,Energy,Power Generation
+M&M,Auto,Passenger Cars
+TATASTEEL,Metals,Steel
+COALINDIA,Energy,Mining
+ADANIPORTS,Infrastructure,Ports
