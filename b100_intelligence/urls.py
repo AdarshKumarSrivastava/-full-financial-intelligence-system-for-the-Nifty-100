@@ -3,7 +3,7 @@ from django.urls import path, include
 from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, SpectacularSwaggerView
 
 urlpatterns = [
-    path('admin/', admin.site.id),
+    path('admin/', admin.site.urls),
     path('', include('analytics.urls')),
     path('api/v1/', include('api.urls')),
     

@@ -15,3 +15,5 @@ seaborn
 python-dotenv
 whitenoise
 gunicorn
+dj-database-url
+openpyxl

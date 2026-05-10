@@ -98,3 +98,24 @@ class AnalysisFact(models.Model):
     class Meta:
         db_table = 'fact_analysis'
         unique_together = ('company', 'period_label')
+class MLScoreFact(models.Model):
+    company = models.ForeignKey(Company, on_delete=models.CASCADE, to_field='symbol')
+    computed_at = models.DateTimeField(auto_now_add=True)
+    overall_score = models.IntegerField()
+    profitability_score = models.IntegerField()
+    growth_score = models.IntegerField()
+    leverage_score = models.IntegerField()
+    cashflow_score = models.IntegerField()
+    trend_score = models.IntegerField()
+    health_label = models.CharField(max_length=50)
+
+    class Meta:
+        db_table = 'fact_ml_scores'
+
+class ProsConsFact(models.Model):
+    company = models.ForeignKey(Company, on_delete=models.CASCADE, to_field='symbol')
+    is_pro = models.BooleanField()
+    text = models.TextField()
+
+    class Meta:
+        db_table = 'fact_pros_cons'

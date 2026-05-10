@@ -125,10 +125,51 @@ def transform_data(raw_dir, clean_dir, sector_mapping_path):
     # 4. Analysis table specific parsing
     if 'analysis' in dfs:
         df = dfs['analysis']
-        # This table typically has columns like 'sales_growth', 'profit_growth', etc.
-        # We need to parse the period and value.
-        # This depends on the exact structure of the SQL dump.
-        pass
+        # Columns: 'compounded_sales_growth', 'compounded_profit_growth', 'stock_price_cagr', 'roe'
+        # We want to normalize this. However, for the star schema fact_analysis, 
+        # it expects one row per symbol/period.
+        # But our current CSV has periods inside the strings.
+        # This is tricky because one row in CSV has multiple periods in strings? 
+        # No, wait. Let's look at the data again.
+        
+        # Actually, let's just parse the values and keep the structure if it matches fact_analysis.
+        # fact_analysis columns: symbol, period_label, compounded_sales_growth_pct, compounded_profit_growth_pct, stock_price_cagr_pct, roe_pct
+        
+        normalized_rows = []
+        for _, row in df.iterrows():
+            symbol = row['symbol']
+            # We assume all metrics in one row belong to the same period if we can find it.
+            # But they might be different. Let's try to find a period from any of them.
+            period = None
+            for col in ['compounded_sales_growth', 'compounded_profit_growth', 'stock_price_cagr', 'roe']:
+                p, v = parse_analysis_metric(row[col])
+                if p:
+                    period = p
+                    break
+            
+            if period:
+                metrics = {}
+                for col in ['compounded_sales_growth', 'compounded_profit_growth', 'stock_price_cagr', 'roe']:
+                    _, v = parse_analysis_metric(row[col])
+                    metrics[f"{col}_pct"] = v
+                
+                metrics['symbol'] = symbol
+                metrics['period_label'] = period
+                normalized_rows.append(metrics)
+        
+        dfs['analysis'] = pd.DataFrame(normalized_rows)
+
+    # 5. Pros and Cons transformation
+    if 'prosandcons' in dfs:
+        df = dfs['prosandcons']
+        # Convert wide (pros, cons) to long (is_pro, text)
+        pros = df[['symbol', 'pros']].dropna().rename(columns={'pros': 'text'})
+        pros['is_pro'] = True
+        
+        cons = df[['symbol', 'cons']].dropna().rename(columns={'cons': 'text'})
+        cons['is_pro'] = False
+        
+        dfs['prosandcons'] = pd.concat([pros, cons], ignore_index=True)
 
     # Save cleaned tables
     for table, df in dfs.items():
